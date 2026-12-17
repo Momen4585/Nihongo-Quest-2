@@ -1,0 +1,140 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #f7f5f0;
+  --bg-elev: #ede9e0;
+  --surf: #ffffff;
+  --surf-soft: #faf8f4;
+  --ink: #161b26;
+  --ink-2: #384259;
+  --mute: #5e6980;
+  --line: #e2ddd2;
+  --line-strong: #cdc5b6;
+  --accent: #c42b55;
+  --accent-hover: #a92147;
+  --accent-soft: rgba(196, 43, 85, 0.1);
+  --accent-ink: #ffffff;
+  --indigo: #2c4a96;
+  --indigo-soft: rgba(44, 74, 150, 0.1);
+  --gold: #c97d1a;
+  --gold-soft: rgba(201, 125, 26, 0.13);
+  --ok: #1f7a5a;
+  --ok-soft: rgba(31, 122, 90, 0.12);
+  --bad: #c42b55;
+  --bad-soft: rgba(196, 43, 85, 0.12);
+  --bar: #e5e0d6;
+  --font-ui: "Plus Jakarta Sans", "Noto Sans JP", "Hiragino Sans", system-ui, sans-serif;
+  --font-jp: "Zen Maru Gothic", "Noto Sans JP", "Hiragino Sans", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+.dark {
+  --bg: #0c111e;
+  --bg-elev: #131b2e;
+  --surf: #172038;
+  --surf-soft: #1c2742;
+  --ink: #edf1fa;
+  --ink-2: #c5cfe4;
+  --mute: #8b98b8;
+  --line: #273452;
+  --line-strong: #374870;
+  --accent: #f06c94;
+  --accent-hover: #ff85aa;
+  --accent-soft: rgba(240, 108, 148, 0.14);
+  --accent-ink: #220812;
+  --indigo: #7ea3ff;
+  --indigo-soft: rgba(126, 163, 255, 0.15);
+  --gold: #f1b252;
+  --gold-soft: rgba(241, 178, 82, 0.16);
+  --ok: #50cd9b;
+  --ok-soft: rgba(80, 205, 155, 0.14);
+  --bad: #f06c94;
+  --bad-soft: rgba(240, 108, 148, 0.16);
+  --bar: #24314f;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: 15px;
+  line-height: 1.55;
+  overflow-x: hidden;
+}
+
+.jp {
+  font-family: var(--font-jp);
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+ruby rt {
+  font-size: 0.56em;
+  color: var(--mute);
+  font-weight: 500;
+}
+
+.hide-furi ruby rt {
+  display: none;
+}
+
+@keyframes popIn {
+  50% { transform: scale(1.03); }
+}
+
+@keyframes shakeErr {
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
+}
+
+@keyframes confettiFall {
+  to { transform: translate(var(--dx), 105vh) rotate(720deg); }
+}
+
+.anim-pop {
+  animation: popIn 0.28s ease-out;
+}
+
+.anim-shake {
+  animation: shakeErr 0.25s ease-out;
+}
+
+.cf-piece {
+  position: fixed;
+  top: -12px;
+  width: 9px;
+  height: 14px;
+  border-radius: 2px;
+  pointer-events: none;
+  z-index: 90;
+  animation: confettiFall 1.8s ease-in forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .cf-piece {
+    display: none;
+  }
+}

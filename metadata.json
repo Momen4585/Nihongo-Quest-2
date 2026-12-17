@@ -1,0 +1,6 @@
+{
+  "name": "Nihongo Quest — 日本語クエスト",
+  "description": "Gamified Japanese learning platform from JLPT N5 to N1 with real-time voice recognition, acoustic pitch accent analysis, spaced repetition, Kanji Studio, and calligraphy practice.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

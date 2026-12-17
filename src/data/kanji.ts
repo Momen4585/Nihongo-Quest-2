@@ -1,0 +1,167 @@
+import type { KanjiEntry } from '../types';
+
+export const KANJI_PACKS: [string, string, 'N5' | 'N4' | 'N3' | 'N2' | 'N1'][] = [
+  ['Numbers', '一二三四五六七八九十百千万円', 'N5'],
+  ['Nature', '日月火水木金土山川空花雨雪風海森石', 'N5'],
+  ['People & Body', '人子男女母父口目手足耳私', 'N5'],
+  ['Places & Things', '国店駅家本車犬猫魚肉米茶', 'N5'],
+  ['Time', '年時分今朝昼夜春夏秋冬', 'N5'],
+  ['Directions', '上下中右左前後外北南東西', 'N5'],
+  ['Verbs', '食飲見行来言話読書聞立休買待', 'N5'],
+  ['Describing', '大小高安新古長白赤青多少強弱黒', 'N5'],
+  ['School', '学校生先名気電語間友会社', 'N5'],
+  ['Travel & Motion', '運動転送帰着発乗降通', 'N4'],
+  ['Mind & Feelings', '心考感決覚忘知信願急', 'N4'],
+  ['Society & Work', '働仕事業員医者研究世', 'N4'],
+  ['Daily Spaces', '住屋室道町市都場所台', 'N4'],
+  ['Qualities', '正特別同便利不必要有', 'N4'],
+  ['Relationships & Action', '関任可状的影解発表現', 'N3'],
+  ['Growth & Effort', '性行動協集成長態価疑', 'N3'],
+  ['Policy & Structure', '野提案判証明実意識批', 'N2'],
+  ['Systems & Progress', '構造制現象傾対維持改', 'N2'],
+  ['Philosophy & Logic', '概念論理信秩序規範保', 'N1'],
+  ['Precision & Insight', '本質根拠慎重謙純明緻', 'N1'],
+];
+
+export const STROKE_COUNTS: Record<string, number> = {};
+(
+  '一1,二2,三3,四5,五4,六4,七2,八2,九2,十2,百6,千3,万3,円4,日4,月4,火4,水4,木4,金8,土3,山3,川3,空8,花7,雨8,雪11,風9,海9,森12,石5,人2,子3,男7,女3,母5,父4,口3,目5,手4,足7,耳6,私7,国8,店8,駅14,家10,本5,車7,犬4,猫11,魚11,肉6,米6,茶9,年6,時10,分4,今4,朝12,昼9,夜8,春9,夏10,秋9,冬5,上3,下3,中4,右5,左5,前9,後9,外5,北5,南9,東8,西6,食9,飲12,見7,行6,来7,言7,話13,読14,書10,聞14,立5,休6,買12,待9,大3,小3,高10,安6,新13,古5,長8,白5,赤7,青8,多6,少4,強11,弱10,黒11,学8,校10,生5,先6,名6,気6,電13,語14,間12,友4,会6,社7,運12,動11,転11,送9,帰10,着12,発9,乗9,降10,通10,心4,考6,感13,決7,覚12,忘7,知8,信9,願19,急9,働13,仕5,事8,業13,員10,医7,者8,研9,究7,世5,住7,屋9,室9,道12,町7,市5,都11,場12,所8,台5,正5,特10,別7,同6,便9,利7,不4,必5,要9,有6,関14,任6,可5,状7,的8,影15,解13,表8,現11,性8,協8,集12,成6,態14,価8,疑14,野11,提12,案10,判7,証12,実8,識19,批7,構14,造10,制8,象12,傾13,対7,維14,改7,概14,念8,論15,理11,秩10,序7,規11,範15,保9,質15,根10,拠8,慎13,重9,謙17,純10,明8,緻16'
+)
+  .split(',')
+  .forEach((x) => {
+    STROKE_COUNTS[x[0]] = +x.slice(1);
+  });
+
+type RawKanjiTuple = [
+  string, string, string, string, number, string, string, string, [string, string, string][], ('N5' | 'N4' | 'N3' | 'N2' | 'N1')?
+];
+
+const RAW_KANJI: RawKanjiTuple[] = [
+  // N5 Core
+  ['一', 'one', 'イチ', 'ひと(つ)', 1, '一', 'Numbers', 'A single horizontal brush stroke = 1.', [['一つ', 'ひとつ', 'one thing'], ['一月', 'いちがつ', 'January']], 'N5'],
+  ['二', 'two', 'ニ', 'ふた(つ)', 2, '二', 'Numbers', 'Two parallel strokes = 2.', [['二つ', 'ふたつ', 'two things'], ['二月', 'にがつ', 'February']], 'N5'],
+  ['三', 'three', 'サン', 'みっ(つ)', 3, '一', 'Numbers', 'Three stacked strokes = 3.', [['三つ', 'みっつ', 'three things'], ['三月', 'さんがつ', 'March']], 'N5'],
+  ['四', 'four', 'シ', 'よん・よっ(つ)', 5, '囗', 'Numbers', 'A box with two curtains inside = 4.', [['四つ', 'よっつ', 'four things'], ['四月', 'しがつ', 'April']], 'N5'],
+  ['五', 'five', 'ゴ', 'いつ(つ)', 4, '二', 'Numbers', "Five looks like a stylized '5' with a roof.", [['五つ', 'いつつ', 'five things'], ['五月', 'ごがつ', 'May']], 'N5'],
+  ['六', 'six', 'ロク', 'むっ(つ)', 4, '八', 'Numbers', 'A hat sitting on two legs = 6.', [['六つ', 'むっつ', 'six things'], ['六月', 'ろくがつ', 'June']], 'N5'],
+  ['七', 'seven', 'シチ', 'なな(つ)', 2, '一', 'Numbers', "An upside-down '7'.", [['七つ', 'ななつ', 'seven things'], ['七月', 'しちがつ', 'July']], 'N5'],
+  ['八', 'eight', 'ハチ', 'やっ(つ)', 2, '八', 'Numbers', 'Two spreading strokes dividing into eight.', [['八つ', 'やっつ', 'eight things'], ['八月', 'はちがつ', 'August']], 'N5'],
+  ['九', 'nine', 'キュウ・ク', 'ここの(つ)', 2, '乙', 'Numbers', 'A bent arm counting up to 9.', [['九つ', 'ここのつ', 'nine things'], ['九月', 'くがつ', 'September']], 'N5'],
+  ['十', 'ten', 'ジュウ', 'とお', 2, '十', 'Numbers', 'A cross of ten complete fingers.', [['十日', 'とおか', '10th day'], ['十分', 'じゅっぷん', '10 minutes']], 'N5'],
+  ['百', 'hundred', 'ヒャク', '—', 6, '白', 'Numbers', 'One (一) over white (白) = 100.', [['百円', 'ひゃくえん', '100 yen'], ['三百', 'さんびゃく', '300']], 'N5'],
+  ['千', 'thousand', 'セン', 'ち', 3, '十', 'Numbers', 'A top stroke over ten (十) = 1,000.', [['千円', 'せんえん', '1,000 yen'], ['三千', 'さんぜん', '3,000']], 'N5'],
+  ['万', 'ten thousand', 'マン', '—', 3, '一', 'Numbers', 'A large sweeping stroke for 10,000.', [['一万', 'いちまん', '10,000'], ['万円', 'まんえん', '10,000 yen']], 'N5'],
+  ['円', 'yen / circle', 'エン', 'まる(い)', 4, '冂', 'Numbers', 'A round coin frame = Japanese yen.', [['百円', 'ひゃくえん', '100 yen'], ['円い', 'まるい', 'round']], 'N5'],
+  ['日', 'sun / day', 'ニチ・ジツ', 'ひ・か', 4, '日', 'Time', 'A window framing the rising sun.', [['日本', 'にほん', 'Japan'], ['今日', 'きょう', 'today']], 'N5'],
+  ['月', 'moon / month', 'ゲツ・ガツ', 'つき', 4, '月', 'Time', 'A crescent moon glowing in the night sky.', [['月曜日', 'げつようび', 'Monday'], ['今月', 'こんげつ', 'this month']], 'N5'],
+  ['年', 'year', 'ネン', 'とし', 6, '干', 'Time', 'Harvesting grain once every year.', [['今年', 'ことし', 'this year'], ['去年', 'きょねん', 'last year']], 'N5'],
+  ['時', 'time / hour', 'ジ', 'とき', 10, '日', 'Time', 'Sun (日) over temple (寺) — temple bells mark time.', [['時間', 'じかん', 'time / hour'], ['一時', 'いちじ', "1 o'clock"]], 'N5'],
+  ['分', 'minute / divide', 'フン・ブン', 'わ(かる)', 4, '刀', 'Time', 'Eight (八) cut by a knife (刀) into parts/minutes.', [['五分', 'ごふん', '5 minutes'], ['分かる', 'わかる', 'to understand']], 'N5'],
+  ['今', 'now', 'コン', 'いま', 4, '人', 'Time', 'A roof trapping the present moment.', [['今日', 'きょう', 'today'], ['今晩', 'こんばん', 'tonight']], 'N5'],
+  ['火', 'fire', 'カ', 'ひ', 4, '火', 'Nature', 'Dancing flames with two sparks flying off.', [['火曜日', 'かようび', 'Tuesday'], ['花火', 'はなび', 'fireworks']], 'N5'],
+  ['水', 'water', 'スイ', 'みず', 4, '水', 'Nature', 'A central stream splashing drops left and right.', [['水曜日', 'すいようび', 'Wednesday'], ['お水', 'おみず', 'water']], 'N5'],
+  ['木', 'tree / wood', 'モク', 'き', 4, '木', 'Nature', 'Trunk, branches, and roots of a tree.', [['木曜日', 'もくようび', 'Thursday'], ['木の下', 'きのした', 'under the tree']], 'N5'],
+  ['金', 'gold / money', 'キン', 'かね', 8, '金', 'Nature', 'Nuggets of gold buried beneath a mountain roof.', [['金曜日', 'きんようび', 'Friday'], ['お金', 'おかね', 'money']], 'N5'],
+  ['土', 'earth / soil', 'ド・ト', 'つち', 3, '土', 'Nature', 'A sprout pushing up through layered soil.', [['土曜日', 'どようび', 'Saturday'], ['お土産', 'おみやげ', 'souvenir']], 'N5'],
+  ['山', 'mountain', 'サン', 'やま', 3, '山', 'Nature', 'Three jagged mountain peaks.', [['富士山', 'ふじさん', 'Mt. Fuji'], ['山道', 'やまみち', 'mountain trail']], 'N5'],
+  ['川', 'river', 'セン', 'かわ', 3, '川', 'Nature', 'Three flowing currents of a river.', [['川岸', 'かわぎし', 'riverbank'], ['小川', 'おがわ', 'stream']], 'N5'],
+  ['天', 'heaven / sky', 'テン', 'あま', 4, '大', 'Nature', 'One line above Big (大) = the sky above.', [['天気', 'てんき', 'weather'], ['天ぷら', 'てんぷら', 'tempura']], 'N5'],
+  ['雨', 'rain', 'ウ', 'あめ', 8, '雨', 'Nature', 'Four raindrops falling beneath a cloud window.', [['大雨', 'おおあめ', 'heavy rain'], ['雨の日', 'あめのひ', 'rainy day']], 'N5'],
+  ['人', 'person', 'ジン・ニン', 'ひと', 2, '人', 'People', 'Two legs striding forward.', [['日本人', 'にほんじん', 'Japanese person'], ['一人', 'ひとり', 'one person']], 'N5'],
+  ['口', 'mouth', 'コウ', 'くち', 3, '口', 'People', 'A wide-open square mouth.', [['入口', 'いりぐち', 'entrance'], ['出口', 'でぐち', 'exit']], 'N5'],
+  ['目', 'eye', 'モク', 'め', 5, '目', 'People', 'An eye turned upright with iris lines inside.', [['目的', 'もくてき', 'purpose'], ['一目', 'ひとめ', 'one glance']], 'N5'],
+  ['手', 'hand', 'シュ', 'て', 4, '手', 'People', 'Fingers spread from a central palm line.', [['上手', 'じょうず', 'skillful'], ['手紙', 'てがみ', 'letter']], 'N5'],
+  ['足', 'foot / enough', 'ソク', 'あし・た(りる)', 7, '足', 'People', 'A knee and foot stepping forward.', [['足りる', 'たりる', 'to be enough'], ['遠足', 'えんそく', 'excursion']], 'N5'],
+  ['駅', 'station', 'エキ', '—', 14, '馬', 'Places', 'Horse (馬) relay stop → modern train station.', [['駅前', 'えきまえ', 'in front of station'], ['東京駅', 'とうきょうえき', 'Tokyo Station']], 'N5'],
+  ['車', 'car / wheel', 'シャ', 'くるま', 7, '車', 'Places', 'A top-down view of a cart with two wheels.', [['電車', 'でんしゃ', 'train'], ['自転車', 'じてんしゃ', 'bicycle']], 'N5'],
+  ['学', 'study / learn', 'ガク', 'まな(ぶ)', 8, '子', 'Actions', 'A child (子) learning beneath a school roof.', [['学生', 'がくせい', 'student'], ['大学', 'だいがく', 'university']], 'N5'],
+  ['生', 'life / birth', 'セイ・ショウ', 'い(きる)・う(まれる)', 5, '生', 'Actions', 'A fresh plant sprouting out of the earth.', [['先生', 'せんせい', 'teacher'], ['生活', 'せいかつ', 'daily life']], 'N5'],
+  ['見', 'see / look', 'ケン', 'み(る)', 7, '見', 'Actions', 'An eye (目) walking around on two legs (儿).', [['見る', 'みる', 'to see'], ['意見', 'いけん', 'opinion']], 'N5'],
+  ['聞', 'hear / ask', 'ブン', 'き(く)', 14, '耳', 'Actions', 'An ear (耳) listening at a gate (門).', [['聞く', 'きく', 'to listen'], ['新聞', 'しんぶん', 'newspaper']], 'N5'],
+  ['話', 'speak / story', 'ワ', 'はな(す)・はなし', 13, '言', 'Actions', 'Words (言) spoken by a tongue (舌).', [['話す', 'はなす', 'to speak'], ['電話', 'でんわ', 'telephone']], 'N5'],
+  ['読', 'read', 'ドク', 'よ(む)', 14, '言', 'Actions', 'Words (言) sold (売) in books to read.', [['読む', 'よむ', 'to read'], ['読書', 'どくしょ', 'reading books']], 'N5'],
+  ['書', 'write', 'ショ', 'か(く)', 10, '曰', 'Actions', 'A hand holding a brush over paper.', [['書く', 'かく', 'to write'], ['図書館', 'としょかん', 'library']], 'N5'],
+  ['食', 'eat / food', 'ショク', 'た(べる)', 9, '食', 'Actions', 'A roof over a bowl of good rice.', [['食べる', 'たべる', 'to eat'], ['食事', 'しょくじ', 'meal']], 'N5'],
+  ['飲', 'drink', 'イン', 'の(む)', 12, '食', 'Actions', 'Food radical + mouth taking a drink.', [['飲む', 'のむ', 'to drink'], ['飲み物', 'のみもの', 'beverage']], 'N5'],
+  ['行', 'go', 'コウ', 'い(く)', 6, '行', 'Actions', 'A crossroads intersection where people walk.', [['行く', 'いく', 'to go'], ['旅行', 'りょこう', 'travel']], 'N5'],
+  ['来', 'come', 'ライ', 'く(る)', 7, '木', 'Actions', 'Wheat arriving at harvest time.', [['来る', 'くる', 'to come'], ['来年', 'らいねん', 'next year']], 'N5'],
+  ['大', 'big / large', 'ダイ・タイ', 'おお(きい)', 3, '大', 'Adjectives', 'A person stretching both arms wide.', [['大きい', 'おおきい', 'big'], ['大学', 'だいがく', 'university']], 'N5'],
+  ['小', 'small', 'ショウ', 'ちい(さい)', 3, '小', 'Adjectives', 'A tiny object pinched between two drops.', [['小さい', 'ちいさい', 'small'], ['小学校', 'しょうがっこう', 'elementary school']], 'N5'],
+  ['高', 'high / expensive', 'コウ', 'たか(い)', 10, '高', 'Adjectives', 'A tall watchtower rising high.', [['高い', 'たかい', 'tall / expensive'], ['高校', 'こうこう', 'high school']], 'N5'],
+  ['安', 'cheap / safe', 'アン', 'やす(い)', 6, '宀', 'Adjectives', 'A woman (女) safe beneath a roof (宀).', [['安い', 'やすい', 'inexpensive'], ['安心', 'あんしん', 'relief']], 'N5'],
+
+  // N4 Core
+  ['心', 'heart / mind', 'シン', 'こころ', 4, '心', 'Mind', 'A beating heart with three pulses.', [['安心', 'あんしん', 'relief'], ['中心', 'ちゅうしん', 'center']], 'N4'],
+  ['思', 'think', 'シ', 'おも(う)', 9, '心', 'Mind', 'Rice field (田) over heart (心) — deep thought.', [['思う', 'おもう', 'to think'], ['思い出', 'おもいで', 'memory']], 'N4'],
+  ['知', 'know', 'チ', 'し(る)', 8, '矢', 'Mind', 'An arrow (矢) hitting the mark of words (口).', [['知る', 'しる', 'to know'], ['知識', 'ちしき', 'knowledge']], 'N4'],
+  ['考', 'consider', 'コウ', 'かんが(える)', 6, '耂', 'Mind', 'An elder reflecting thoughtfully.', [['考える', 'かんがえる', 'to consider'], ['参考', 'さんこう', 'reference']], 'N4'],
+  ['意', 'idea / mind', 'イ', '—', 13, '心', 'Mind', 'Sound (音) resting in the heart (心) = meaning.', [['意味', 'いみ', 'meaning'], ['意見', 'いけん', 'opinion']], 'N4'],
+  ['楽', 'fun / music', 'ガク・ラク', 'たの(しい)', 13, '木', 'Mind', 'Drums and bells hanging on a wooden stand.', [['楽しい', 'たのしい', 'fun'], ['音楽', 'おんがく', 'music']], 'N4'],
+  ['旅', 'travel / trip', 'リョ', 'たび', 10, '方', 'Travel', 'People walking under a banner on a journey.', [['旅行', 'りょこう', 'travel'], ['旅館', 'りょかん', 'traditional inn']], 'N4'],
+  ['道', 'road / way', 'ドウ', 'みち', 12, '⻌', 'Travel', 'A head (首) moving along a road (⻌).', [['道', 'みち', 'road / street'], ['書道', 'しょどう', 'calligraphy']], 'N4'],
+  ['運', 'carry / luck', 'ウン', 'はこ(ぶ)', 12, '⻌', 'Travel', 'A cart rolling down the road (⻌).', [['運動', 'うんどう', 'exercise'], ['運転', 'うんてん', 'driving']], 'N4'],
+  ['動', 'move', 'ドウ', 'うご(く)', 11, '力', 'Actions', 'Heavy (重) weight shifted by power (力).', [['運動', 'うんどう', 'exercise'], ['動物', 'どうぶつ', 'animal']], 'N4'],
+  ['帰', 'return home', 'キ', 'かえ(る)', 10, '止', 'Actions', 'Sweeping up and heading back home.', [['帰る', 'かえる', 'to return home'], ['帰国', 'きこく', 'returning home']], 'N4'],
+  ['仕', 'serve / work', 'シ', 'つか(える)', 5, '亻', 'Work', 'A person (亻) standing beside a scholar (士).', [['仕事', 'しごと', 'work'], ['仕方', 'しかた', 'method']], 'N4'],
+  ['事', 'matter / thing', 'ジ', 'こと', 8, '亅', 'Work', 'A hand writing official affairs on a tablet.', [['仕事', 'しごと', 'work'], ['食事', 'しょくじ', 'meal']], 'N4'],
+  ['会', 'meet / society', 'カイ', 'あ(う)', 6, '人', 'Work', 'People gathering under a meeting roof.', [['会社', 'かいしゃ', 'company'], ['会話', 'かいわ', 'conversation']], 'N4'],
+  ['試', 'try / test', 'シ', 'ため(す)', 13, '言', 'Work', 'Words (言) tested by a strict style (式).', [['試験', 'しけん', 'exam'], ['試す', 'ためす', 'to try out']], 'N4'],
+  ['験', 'test / verify', 'ケン', '—', 18, '馬', 'Work', "Checking a horse's (馬) true stamina.", [['試験', 'しけん', 'exam'], ['経験', 'けいけん', 'experience']], 'N4'],
+
+  // N3 Core
+  ['関', 'connection / barrier', 'カン', 'かか(わる)', 14, '門', 'Work', 'A crossbar inside a gate (門) connecting two sides.', [['関係', 'かんけい', 'relationship'], ['関心', 'かんしん', 'interest']], 'N3'],
+  ['任', 'responsibility / entrust', 'ニン', 'まか(せる)', 6, '亻', 'Work', 'A person (亻) bearing a heavy pole (壬).', [['責任', 'せきにん', 'responsibility'], ['任せる', 'まかせる', 'to entrust']], 'N3'],
+  ['可', 'possible / approve', 'カ', '—', 5, '口', 'Mind', 'A voice (口) singing approval.', [['可能性', 'かのうせい', 'possibility'], ['許可', 'きょか', 'permission']], 'N3'],
+  ['状', 'condition / letter', 'ジョウ', '—', 7, '犬', 'Daily', 'A split wood tablet reporting conditions.', [['状況', 'じょうきょう', 'situation'], ['状態', 'じょうたい', 'state']], 'N3'],
+  ['的', 'target / -like', 'テキ', 'まと', 8, '白', 'Work', 'A white (白) bullseye target (勺).', [['目的', 'もくてき', 'purpose'], ['具体的', 'ぐたいてき', 'concrete']], 'N3'],
+  ['影', 'shadow / influence', 'エイ', 'かげ', 15, '彡', 'Nature', 'Sunlight on a tower casting three streaks (彡).', [['影響', 'えいきょう', 'influence'], ['撮影', 'さつえい', 'filming']], 'N3'],
+  ['解', 'untangle / solve', 'カイ', 'と(く)', 13, '角', 'Actions', 'Using a knife (刀) to separate horn (角) and ox (牛).', [['解決', 'かいけつ', 'resolution'], ['理解', 'りかい', 'understanding']], 'N3'],
+  ['表', 'surface / express', 'ヒョウ', 'あらわ(す)', 8, '衣', 'Actions', 'An outer fur garment worn on the surface.', [['表現', 'ひょうげん', 'expression'], ['発表', 'はっぴょう', 'announcement']], 'N3'],
+  ['現', 'appear / present', 'ゲン', 'あらわ(れる)', 11, '王', 'Actions', 'A jewel (王) revealed to the eye (見).', [['現実', 'げんじつ', 'reality'], ['現在', 'げんざい', 'present time']], 'N3'],
+  ['協', 'cooperate', 'キョウ', '—', 8, '十', 'Work', 'Ten (十) people joining triple forces (劦).', [['協力', 'きょうりょく', 'cooperation'], ['協会', 'きょうかい', 'association']], 'N3'],
+  ['成', 'become / achieve', 'セイ', 'な(る)', 6, '戈', 'Actions', 'A halberd completing a conquest.', [['成長', 'せいちょう', 'growth'], ['成功', 'せいこう', 'success']], 'N3'],
+  ['感', 'emotion / feel', 'カン', '—', 13, '心', 'Mind', 'A heart (心) stirred to resonance.', [['感動', 'かんどう', 'being moved'], ['感謝', 'かんしゃ', 'gratitude']], 'N3'],
+
+  // N2 Core
+  ['野', 'field / domain', 'ヤ', 'の', 11, '里', 'Places', 'Village (里) extending into open plains (予).', [['分野', 'ぶんや', 'field / domain'], ['野菜', 'やさい', 'vegetables']], 'N2'],
+  ['提', 'propose / carry', 'テイ', 'さ(げる)', 12, '扌', 'Actions', 'A hand (扌) lifting a proper (是) point forward.', [['提案', 'ていあん', 'proposal'], ['提出', 'ていしゅつ', 'submission']], 'N2'],
+  ['案', 'plan / idea', 'アン', '—', 10, '木', 'Work', 'Peaceful (安) deliberation at a wooden (木) desk.', [['提案', 'ていあん', 'proposal'], ['案内', 'あんない', 'guidance']], 'N2'],
+  ['判', 'judge / stamp', 'ハン', '—', 7, '刂', 'Work', 'Dividing (半) a tally cleanly with a knife (刂).', [['判断', 'はんだん', 'judgment'], ['評判', 'ひょうばん', 'reputation']], 'N2'],
+  ['証', 'proof / certificate', 'ショウ', 'あかし', 12, '言', 'Work', 'Correct (正) words (言) that stand as evidence.', [['証明', 'しょうめい', 'proof'], ['免許証', 'めんきょしょう', 'license']], 'N2'],
+  ['実', 'truth / fruit', 'ジツ', 'み・みの(る)', 8, '宀', 'Nature', 'Harvested wealth ripening under a roof (宀).', [['実験', 'じっけん', 'experiment'], ['実際', 'じっさい', 'actually']], 'N2'],
+  ['識', 'know / discern', 'シキ', '—', 19, '言', 'Mind', 'Words (言) marked with sharp awareness.', [['意識', 'いしき', 'awareness'], ['知識', 'ちしき', 'knowledge']], 'N2'],
+  ['批', 'critique / compare', 'ヒ', '—', 7, '扌', 'Work', 'Hands (扌) comparing (比) two arguments side by side.', [['批判', 'ひはん', 'criticism'], ['批評', 'ひひょう', 'review']], 'N2'],
+  ['構', 'construct / frame', 'コウ', 'かま(える)', 14, '木', 'Places', 'Timber (木) joined in a sturdy frame.', [['構造', 'こうぞう', 'structure'], ['構成', 'こうせい', 'composition']], 'N2'],
+  ['造', 'create / build', 'ゾウ', 'つく(る)', 10, '⻌', 'Actions', 'Advancing (⻌) a formal announcement (告) into reality.', [['構造', 'こうぞう', 'structure'], ['製造', 'せいぞう', 'manufacturing']], 'N2'],
+  ['制', 'system / control', 'セイ', '—', 8, '刂', 'Work', 'Trimming branches cleanly into order.', [['制度', 'せいど', 'system'], ['制限', 'せいげん', 'restriction']], 'N2'],
+  ['維', 'maintain / fiber', 'イ', '—', 14, '糸', 'Work', 'Strong silk threads (糸) binding a structure together.', [['維持', 'いじ', 'maintenance'], ['繊維', 'せんい', 'fiber']], 'N2'],
+
+  // N1 Core
+  ['概', 'general / approximate', 'ガイ', 'おおむ(ね)', 14, '木', 'Mind', 'A wooden leveling rod smoothing grain to a general measure.', [['概念', 'がいねん', 'concept'], ['概要', 'がいよう', 'outline']], 'N1'],
+  ['念', 'thought / sense', 'ネン', '—', 8, '心', 'Mind', 'Holding the present (今) firmly in the heart (心).', [['概念', 'がいねん', 'concept'], ['信念', 'しんねん', 'conviction']], 'N1'],
+  ['論', 'theory / argue', 'ロン', '—', 15, '言', 'Work', 'Words (言) woven into an ordered scroll (侖).', [['論理', 'ろんり', 'logic'], ['議論', 'ぎろん', 'discussion']], 'N1'],
+  ['理', 'reason / principle', 'リ', 'ことわり', 11, '王', 'Mind', 'Polishing jade (王) along its natural grain (里).', [['論理', 'ろんり', 'logic'], ['理想', 'りそう', 'ideal']], 'N1'],
+  ['秩', 'order / regularity', 'チツ', '—', 10, '禾', 'Work', 'Sheaves of grain stacked in balanced sequence.', [['秩序', 'ちつじょ', 'public order'], ['秩序ある', 'ちつじょある', 'orderly']], 'N1'],
+  ['規', 'rule / compass', 'キ', '—', 11, '見', 'Work', 'A master artisan eyeing (見) a strict measure.', [['規範', 'きはん', 'norm'], ['規則', 'きそく', 'regulation']], 'N1'],
+  ['範', 'model / scope', 'ハン', '—', 15, '竹', 'Work', 'A bamboo (竹) mold guiding chariot wheels (車).', [['規範', 'きはん', 'norm'], ['範囲', 'はんい', 'scope']], 'N1'],
+  ['保', 'preserve / guarantee', 'ホ', 'たも(つ)', 9, '亻', 'Work', 'A person (亻) cradling a child safely.', [['保証', 'ほしょう', 'guarantee'], ['保存', 'ほぞん', 'preservation']], 'N1'],
+  ['根', 'root / basis', 'コン', 'ね', 10, '木', 'Nature', 'A tree (木) anchored firmly by deep roots.', [['根拠', 'こんきょ', 'basis / grounds'], ['根本', 'こんぽん', 'foundation']], 'N1'],
+  ['拠', 'grounds / base', 'キョ・コ', '—', 8, '扌', 'Work', 'A hand (扌) holding steady on firm ground.', [['根拠', 'こんきょ', 'basis'], ['証拠', 'しょうこ', 'evidence']], 'N1'],
+  ['慎', 'prudent / careful', 'シン', 'つつし(む)', 13, '忄', 'Mind', 'A heart (忄) guarding the true (真) path.', [['慎重', 'しんちょう', 'cautious'], ['謙虚', 'けんきょ', 'humble']], 'N1'],
+  ['謙', 'humble / modest', 'ケン', 'へりくだ(る)', 17, '言', 'Mind', 'Words (言) spoken with shared (兼) restraint.', [['謙虚', 'けんきょ', 'humble'], ['謙遜', 'けんそん', 'modesty']], 'N1'],
+  ['純', 'pure / genuine', 'ジュン', '—', 10, '糸', 'Adjectives', 'Undyed silk thread (糸) in its natural state.', [['純粋', 'じゅんすい', 'pure'], ['単純', 'たんじゅん', 'simple']], 'N1'],
+  ['緻', 'fine / meticulous', 'チ', '—', 16, '糸', 'Adjectives', 'Silk (糸) woven to extreme (致) precision.', [['緻密', 'ちみつ', 'meticulous'], ['精緻', 'せいち', 'exquisite']], 'N1'],
+];
+
+export const KANJI_STUDIO: KanjiEntry[] = RAW_KANJI.map((k) => ({
+  char: k[0],
+  meaning: k[1],
+  onyomi: k[2],
+  kunyomi: k[3],
+  strokes: k[4],
+  radical: k[5],
+  category: k[6],
+  mnemonic: k[7],
+  examples: k[8],
+  level: k[9] || 'N5',
+}));
